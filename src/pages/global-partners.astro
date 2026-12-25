@@ -2,7 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { PARTNER_JOURNEY } from '../data/site';
+import { PARTNER_JOURNEY, withBase } from '../data/site';
 
 const LOCALIZATION_PHASES = [
   {
@@ -64,11 +64,11 @@ const LOCALIZATION_PHASES = [
             {PARTNER_JOURNEY.summary}
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="/contact?audience=partner" class="btn btn-primary">
+            <a href={withBase('/contact?audience=partner')} class="btn btn-primary">
               <span>Let's Build Together</span>
               <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
             </a>
-            <a href="/about" class="btn btn-ghost">
+            <a href={withBase('/about')} class="btn btn-ghost">
               <span>Our Business Model</span>
             </a>
           </div>

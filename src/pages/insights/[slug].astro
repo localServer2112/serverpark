@@ -2,7 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { INSIGHTS, type InsightArticle } from '../../data/site';
+import { INSIGHTS, withBase, type InsightArticle } from '../../data/site';
 
 export function getStaticPaths() {
   return INSIGHTS.map((article) => ({
@@ -25,7 +25,7 @@ const { article } = Astro.props;
   <article>
     <div class="rail">
       <div class="pad py-4 border-b border-line flex items-center justify-between gap-4">
-        <a href="/insights" class="link-arrow !text-ink hover:!text-signal-ink">
+        <a href={withBase('/insights')} class="link-arrow !text-ink hover:!text-signal-ink">
           <Icon name="ph:arrow-left" class="w-3.5 h-3.5" aria-hidden="true" />
           <span>All Insights</span>
         </a>

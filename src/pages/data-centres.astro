@@ -2,7 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { DATA_CENTRE_JOURNEY } from '../data/site';
+import { DATA_CENTRE_JOURNEY, withBase } from '../data/site';
 
 const ENGAGEMENT_STEPS = [
   {
@@ -55,11 +55,11 @@ const ENGAGEMENT_STEPS = [
             {DATA_CENTRE_JOURNEY.summary}
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="/contact?audience=operator" class="btn btn-primary">
+            <a href={withBase('/contact?audience=operator')} class="btn btn-primary">
               <span>Let's Build Together</span>
               <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
             </a>
-            <a href="/solutions" class="btn btn-ghost">
+            <a href={withBase('/solutions')} class="btn btn-ghost">
               <span>Explore Verticals</span>
             </a>
           </div>

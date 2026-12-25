@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { withBase } from '../data/site';
 
 interface Props {
   headline?: string;
@@ -31,11 +32,11 @@ const {
       </div>
 
       <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <a href="/contact" class="btn btn-signal">
+        <a href={withBase('/contact')} class="btn btn-signal">
           <span>Let's Build Together</span>
           <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
         </a>
-        <a href="/solutions" class="btn btn-ghost-dark">
+        <a href={withBase('/solutions')} class="btn btn-ghost-dark">
           <span>Explore Solutions</span>
         </a>
       </div>

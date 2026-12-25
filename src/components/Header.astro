@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { NAV_ITEMS } from '../data/site';
+import { NAV_ITEMS, withBase } from '../data/site';
 
 interface Props {
   currentPath: string;
@@ -8,14 +8,17 @@ interface Props {
 
 const { currentPath } = Astro.props;
 
-const isActive = (href: string) =>
-  currentPath === href || (href !== '/' && currentPath.startsWith(href));
+const isActive = (href: string) => {
+  const cleanCurrent = currentPath.replace(/\/$/, '') || '/';
+  const cleanHref = href.replace(/\/$/, '') || '/';
+  return cleanCurrent === cleanHref || (cleanHref !== withBase('/').replace(/\/$/, '') && cleanCurrent.startsWith(`${cleanHref}/`));
+};
 ---
 
 <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-line">
   <div class="rail h-[68px] pad flex items-center justify-between gap-6">
     <a
-      href="/"
+      href={withBase('/')}
       class="text-[19px] font-semibold tracking-[-0.03em] text-ink whitespace-nowrap flex items-baseline shrink-0"
       aria-label="Serverpark Home"
     >
@@ -40,7 +43,7 @@ const isActive = (href: string) =>
     </nav>
 
     <div class="hidden lg:flex items-center shrink-0">
-      <a href="/contact" class="btn btn-primary btn-sm">
+      <a href={withBase('/contact')} class="btn btn-primary btn-sm">
         <span>Let's Build Together</span>
         <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
       </a>
@@ -79,7 +82,7 @@ const isActive = (href: string) =>
           </a>
         ))}
         <div class="pad py-4">
-          <a href="/contact" class="btn btn-primary w-full justify-center">
+          <a href={withBase('/contact')} class="btn btn-primary w-full justify-center">
             <span>Let's Build Together</span>
             <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
           </a>

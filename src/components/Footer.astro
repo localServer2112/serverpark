@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { NAV_ITEMS, SITE, VERTICALS } from '../data/site';
+import { NAV_ITEMS, SITE, VERTICALS, withBase } from '../data/site';
 
 const year = new Date().getFullYear();
 ---
@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
     <div class="cells grid-cols-1 md:grid-cols-2 lg:grid-cols-12 border-b border-line">
       <div class="lg:col-span-4 pad py-12 flex flex-col justify-between gap-6">
         <div class="space-y-3.5">
-          <a href="/" class="text-[20px] font-semibold tracking-[-0.03em] text-ink inline-block">
+          <a href={withBase('/')} class="text-[20px] font-semibold tracking-[-0.03em] text-ink inline-block">
             serverpark<span class="text-signal">.</span>
           </a>
           <p class="text-[14.5px] font-medium text-ink">{SITE.tagline}</p>
@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
         <ul class="flex flex-col gap-2.5">
           {VERTICALS.map((v) => (
             <li>
-              <a href={`/solutions#${v.id}`} class="text-[14px] text-ink-2 hover:text-ink transition-colors">
+              <a href={withBase(`/solutions#${v.id}`)} class="text-[14px] text-ink-2 hover:text-ink transition-colors">
                 {v.title}
               </a>
             </li>
@@ -53,7 +53,7 @@ const year = new Date().getFullYear();
           <p class="text-[13.5px] text-ink-2 leading-relaxed">
             Indian data centres &amp; global OEM partners.
           </p>
-          <a href="/contact" class="link-arrow pt-1">
+          <a href={withBase('/contact')} class="link-arrow pt-1">
             <span>Contact</span>
             <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
           </a>

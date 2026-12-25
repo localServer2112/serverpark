@@ -1,3 +1,11 @@
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export function withBase(path: string): string {
+  if (!path.startsWith('/')) return path;
+  if (path === '/') return `${BASE}/`;
+  return `${BASE}${path}`;
+}
+
 export interface NavItem {
   label: string;
   href: string;
@@ -50,27 +58,27 @@ export const SITE = {
 export const NAV_ITEMS: NavItem[] = [
   {
     label: 'Solutions',
-    href: '/solutions',
+    href: withBase('/solutions'),
     description: 'Cooling, power, compute, components and modular systems',
   },
   {
     label: 'For Data Centres',
-    href: '/data-centres',
+    href: withBase('/data-centres'),
     description: 'Technology access, sourcing and procurement',
   },
   {
     label: 'For Global Partners',
-    href: '/global-partners',
+    href: withBase('/global-partners'),
     description: 'India market entry, distribution and localization',
   },
   {
     label: 'About',
-    href: '/about',
+    href: withBase('/about'),
     description: 'Vision, capabilities and partnership ecosystem',
   },
   {
     label: 'Insights',
-    href: '/insights',
+    href: withBase('/insights'),
     description: 'Infrastructure trends, technology and market intelligence',
   },
 ];
@@ -80,8 +88,8 @@ export const DATA_CENTRE_JOURNEY = {
   headline: 'World-class infrastructure. Without borders.',
   summary:
     'Access global technologies, specialized components and infrastructure solutions through a single strategic partner in India.',
-  image: '/images/audience-operators.jpg',
-  href: '/data-centres',
+  image: withBase('/images/audience-operators.jpg'),
+  href: withBase('/data-centres'),
   cta: 'Explore Operator Solutions',
   capabilities: [
     'Global technology sourcing',
@@ -97,8 +105,8 @@ export const PARTNER_JOURNEY = {
   headline: "Your gateway to India's data centre market.",
   summary:
     'Enter, establish and scale your business in India without having to build an entire local commercial and operational ecosystem from scratch.',
-  image: '/images/audience-partners.jpg',
-  href: '/global-partners',
+  image: withBase('/images/audience-partners.jpg'),
+  href: withBase('/global-partners'),
   cta: 'Explore Partner Programs',
   capabilities: [
     'Market entry and expansion',
@@ -124,7 +132,7 @@ export const VERTICALS: VerticalItem[] = [
       'Rear-door heat exchangers (RDHx)',
       'High-efficiency adiabatic & free-cooling chillers',
     ],
-    image: '/images/vertical-cooling.jpg',
+    image: withBase('/images/vertical-cooling.jpg'),
     icon: 'ph:thermometer-cold',
     featured: true,
   },
@@ -142,7 +150,7 @@ export const VERTICALS: VerticalItem[] = [
       'Medium-voltage switchgear & transformers',
       'Battery energy storage (BESS) & microgrid controls',
     ],
-    image: '/images/vertical-power.jpg',
+    image: withBase('/images/vertical-power.jpg'),
     icon: 'ph:lightning',
     featured: true,
   },
@@ -160,7 +168,7 @@ export const VERTICALS: VerticalItem[] = [
       'High-density vertical rack PDUs',
       'Structured fiber & power raceway systems',
     ],
-    image: '/images/vertical-compute.jpg',
+    image: withBase('/images/vertical-compute.jpg'),
     icon: 'ph:hard-drives',
     featured: true,
   },
@@ -178,7 +186,7 @@ export const VERTICALS: VerticalItem[] = [
       'Precision flow, leak & thermal sensors',
       'Redundant coolant pumps & control valves',
     ],
-    image: '/images/vertical-components.jpg',
+    image: withBase('/images/vertical-components.jpg'),
     icon: 'ph:cpu',
   },
   {
@@ -195,7 +203,7 @@ export const VERTICALS: VerticalItem[] = [
       'Rapid-deployment mechanical plants',
       'Standardized repeatable campus blocks',
     ],
-    image: '/images/vertical-modular.jpg',
+    image: withBase('/images/vertical-modular.jpg'),
     icon: 'ph:cube',
     featured: true,
   },
@@ -213,7 +221,7 @@ export const VERTICALS: VerticalItem[] = [
       'Automated BMS / EPMS integration',
       'AI-assisted energy & PUE optimization',
     ],
-    image: '/images/vertical-intelligent.jpg',
+    image: withBase('/images/vertical-intelligent.jpg'),
     icon: 'ph:chart-line-up',
   },
 ];

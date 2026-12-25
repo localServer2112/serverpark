@@ -8,6 +8,7 @@ import {
   PARTNER_JOURNEY,
   SITE,
   VERTICALS,
+  withBase,
 } from '../data/site';
 
 const MARQUEE_ITEMS = [
@@ -66,11 +67,11 @@ const PARTNER_ICONS = [
           </p>
 
           <div class="hero-stagger-3 mt-8 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3">
-            <a href="/solutions" class="btn btn-primary">
+            <a href={withBase('/solutions')} class="btn btn-primary">
               <span>Explore Solutions</span>
               <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
             </a>
-            <a href="/global-partners" class="btn btn-ghost">
+            <a href={withBase('/global-partners')} class="btn btn-ghost">
               <span>Partner With Us</span>
               <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
             </a>
@@ -81,7 +82,7 @@ const PARTNER_ICONS = [
         <div class="lg:col-span-6 relative bg-obsidian overflow-hidden min-h-[340px] sm:min-h-[420px] lg:min-h-[540px]">
           <img
             id="hero-stage-img"
-            src="/images/hero-datacenter.jpg"
+            src={withBase('/images/hero-datacenter.jpg')}
             alt="High-density AI data centre aisle with brushed aluminum racks and stainless steel liquid cooling manifolds"
             width="1200"
             height="900"
@@ -107,7 +108,7 @@ const PARTNER_ICONS = [
               <button
                 type="button"
                 class="hero-pill px-3 py-1.5 text-[12px] font-medium text-white bg-signal cursor-pointer transition-colors"
-                data-img="/images/hero-datacenter.jpg"
+                data-img={withBase('/images/hero-datacenter.jpg')}
                 data-caption="High-density compute & liquid cooling architectures"
                 aria-selected="true"
               >
@@ -116,7 +117,7 @@ const PARTNER_ICONS = [
               <button
                 type="button"
                 class="hero-pill px-3 py-1.5 text-[12px] font-medium text-white/80 hover:text-white cursor-pointer transition-colors"
-                data-img="/images/vertical-cooling.jpg"
+                data-img={withBase('/images/vertical-cooling.jpg')}
                 data-caption="Direct-to-chip CDUs, manifolds & immersion cooling"
                 aria-selected="false"
               >
@@ -125,7 +126,7 @@ const PARTNER_ICONS = [
               <button
                 type="button"
                 class="hero-pill px-3 py-1.5 text-[12px] font-medium text-white/80 hover:text-white cursor-pointer transition-colors"
-                data-img="/images/vertical-power.jpg"
+                data-img={withBase('/images/vertical-power.jpg')}
                 data-caption="Modular UPS, overhead busways & switchgear"
                 aria-selected="false"
               >
@@ -313,7 +314,7 @@ const PARTNER_ICONS = [
         <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.08] text-ink">
           Six verticals. Full-stack coverage.
         </h2>
-        <a href="/solutions" class="link-arrow shrink-0">
+        <a href={withBase('/solutions')} class="link-arrow shrink-0">
           <span>View full stack</span>
           <Icon name="ph:arrow-right" class="w-4 h-4" aria-hidden="true" />
         </a>
@@ -330,7 +331,7 @@ const PARTNER_ICONS = [
                       'md:col-span-12 h-[280px] sm:h-[320px]';
           return (
             <a
-              href={`/solutions#${v.id}`}
+              href={withBase(`/solutions#${v.id}`)}
               class:list={['reveal visual-card group block', spanClass]}
               style={`--d: ${i * 50}ms;`}
             >
@@ -402,7 +403,7 @@ const PARTNER_ICONS = [
           >
             Pause cycle
           </button>
-          <a href="/about" class="link-arrow">
+          <a href={withBase('/about')} class="link-arrow">
             <span>Brand architecture</span>
             <Icon name="ph:arrow-right" class="w-4 h-4" aria-hidden="true" />
           </a>
@@ -489,7 +490,7 @@ const PARTNER_ICONS = [
                 <Icon name="ph:arrow-right" class="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
-            <a href="/contact" class="link-arrow">
+            <a href={withBase('/contact')} class="link-arrow">
               <span>Discuss this model</span>
               <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
             </a>
