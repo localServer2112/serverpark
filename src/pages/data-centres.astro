@@ -1,0 +1,161 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { DATA_CENTRE_JOURNEY } from '../data/site';
+
+const ENGAGEMENT_STEPS = [
+  {
+    step: '01',
+    title: 'Requirement & Architecture Scoping',
+    description:
+      'Align on facility power density, ambient thermal conditions, timeline constraints, and compliance requirements across your campus buildout.',
+  },
+  {
+    step: '02',
+    title: 'Global Technology Discovery',
+    description:
+      'Identify and benchmark specialized international OEMs and proven engineering solutions matched to your technical specifications.',
+  },
+  {
+    step: '03',
+    title: 'Competitive Commercial Structuring',
+    description:
+      'Consolidate cross-border sourcing, logistics, and commercial terms through a single accountable partner in India.',
+  },
+  {
+    step: '04',
+    title: 'Local Technical Coordination',
+    description:
+      'Coordinate directly between global engineering teams, Indian MEP consultants, and on-site commissioning schedules.',
+  },
+];
+---
+
+<BaseLayout
+  title="For Data Centre Developers & Operators — Serverpark"
+  description="Access world-class data centre technologies, specialized components, competitive procurement and local technical coordination through a single strategic partner in India."
+>
+  <section class="border-b border-line">
+    <div class="rail">
+      <div class="ticks ticks-l hidden xl:block" aria-hidden="true"></div>
+      <div class="ticks ticks-r hidden xl:block" aria-hidden="true"></div>
+
+      <div class="pad py-3 border-b border-line flex items-center justify-between">
+        <span class="idx">{DATA_CENTRE_JOURNEY.label}</span>
+        <span class="label hidden sm:inline">[TRACK 01 · INDIA OPERATORS]</span>
+      </div>
+
+      <div class="cells grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-6 pad py-14 lg:py-20 flex flex-col justify-center">
+          <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.06] text-ink">
+            {DATA_CENTRE_JOURNEY.headline}
+          </h1>
+          <p class="mt-5 text-[17px] text-ink-2 leading-relaxed max-w-[50ch]">
+            {DATA_CENTRE_JOURNEY.summary}
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="/contact?audience=operator" class="btn btn-primary">
+              <span>Let's Build Together</span>
+              <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a href="/solutions" class="btn btn-ghost">
+              <span>Explore Verticals</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-paper overflow-hidden">
+          <img
+            src={DATA_CENTRE_JOURNEY.image}
+            alt="Modern Indian hyperscale data centre facility with precision cooling architecture"
+            width="1200"
+            height="800"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-full min-h-[280px] object-cover block"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities Grid -->
+  <section class="border-b border-line">
+    <div class="rail">
+      <div class="pad py-12 lg:py-16 border-b border-line reveal">
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1] text-ink max-w-[26ch]">
+          Built to simplify global infrastructure procurement in India.
+        </h2>
+        <p class="mt-3 text-[16px] text-ink-2 leading-relaxed max-w-[56ch]">
+          We remove the friction of cross-border vendor discovery, fragmented imports, and disconnected OEM support.
+        </p>
+      </div>
+
+      <div class="cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+        {DATA_CENTRE_JOURNEY.capabilities.map((cap, idx) => (
+          <div class="reveal pad py-9 flex flex-col justify-between">
+            <span class="label text-signal-ink">[0{idx + 1}]</span>
+            <div class="mt-8">
+              <h3 class="text-[19px] font-semibold tracking-[-0.02em] text-ink">{cap}</h3>
+              <p class="mt-2.5 text-[14.5px] text-ink-2 leading-relaxed">
+                {idx === 0 && 'Direct access to specialized international engineering leaders across liquid cooling, high-density power, and modular systems.'}
+                {idx === 1 && 'Structured commercial terms and consolidated sourcing designed to protect CapEx efficiency at megawatt scale.'}
+                {idx === 2 && 'Coordinated lead-time management, logistics alignment, and phased delivery synchronized with site readiness.'}
+                {idx === 3 && 'Dedicated local engineering liaison between global OEM technical teams and Indian design and MEP stakeholders.'}
+                {idx === 4 && 'Objective technical benchmarking and specification alignment for emerging AI-ready infrastructure architectures.'}
+              </p>
+            </div>
+          </div>
+        ))}
+
+        <div class="reveal !bg-signal text-white pad py-9 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-white/85">[06 · ACCOUNTABILITY]</span>
+            <Icon name="ph:buildings" class="w-5 h-5 text-white" aria-hidden="true" />
+          </div>
+          <div class="mt-8">
+            <h3 class="text-[20px] font-semibold tracking-[-0.02em] text-white">
+              Single Strategic Partner
+            </h3>
+            <p class="mt-2.5 text-[14.5px] text-white/90 leading-relaxed">
+              One accountable partner in India connecting your buildout to specialized global capabilities across six verticals.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Phase Process -->
+  <section>
+    <div class="rail">
+      <div class="pad pt-14 pb-10 reveal">
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1] text-ink">
+          From technical scoping to site-ready delivery.
+        </h2>
+      </div>
+
+      <div class="cells grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-line">
+        {ENGAGEMENT_STEPS.map((item) => (
+          <div class="reveal pad py-10">
+            <div class="border-l-2 border-signal pl-4">
+              <span class="label block mb-1">PHASE {item.step}</span>
+              <h3 class="text-[18px] font-semibold text-ink tracking-[-0.02em] leading-snug">
+                {item.title}
+              </h3>
+            </div>
+            <p class="mt-3.5 pl-4 text-[14.5px] text-ink-2 leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    headline="Planning a high-density or hyperscale buildout in India?"
+    body="Connect with our infrastructure team to evaluate global cooling, power, compute, and modular solutions for your facility."
+  />
+</BaseLayout>

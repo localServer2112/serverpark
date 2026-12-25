@@ -1,0 +1,44 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  headline?: string;
+  body?: string;
+}
+
+const {
+  headline = "Powering India's next generation of digital infrastructure.",
+  body = 'Connect with Serverpark for global technology sourcing or India market entry.',
+} = Astro.props;
+---
+
+<section class="border-t border-line">
+  <div class="rail !bg-obsidian text-white overflow-hidden">
+    <div
+      class="pointer-events-none absolute -top-28 -right-28 w-[380px] h-[380px] rounded-full opacity-20 blur-3xl"
+      style="background: radial-gradient(circle, #ff4f00 0%, transparent 70%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 pad py-16 lg:py-22 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+      <div class="max-w-[52ch]">
+        <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.03em] leading-[1.08] text-white">
+          {headline}
+        </h2>
+        <p class="mt-4 text-[16px] text-white/75 leading-relaxed">
+          {body}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="/contact" class="btn btn-signal">
+          <span>Let's Build Together</span>
+          <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
+        </a>
+        <a href="/solutions" class="btn btn-ghost-dark">
+          <span>Explore Solutions</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

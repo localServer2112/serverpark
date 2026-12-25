@@ -1,0 +1,75 @@
+---
+import { Icon } from 'astro-icon/components';
+import { NAV_ITEMS, SITE, VERTICALS } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="rail">
+    <div class="cells grid-cols-1 md:grid-cols-2 lg:grid-cols-12 border-b border-line">
+      <div class="lg:col-span-4 pad py-12 flex flex-col justify-between gap-6">
+        <div class="space-y-3.5">
+          <a href="/" class="text-[20px] font-semibold tracking-[-0.03em] text-ink inline-block">
+            serverpark<span class="text-signal">.</span>
+          </a>
+          <p class="text-[14.5px] font-medium text-ink">{SITE.tagline}</p>
+          <p class="text-[14px] text-ink-2 leading-relaxed max-w-[34ch]">
+            {SITE.corePositioning} {SITE.brandPromise}
+          </p>
+        </div>
+        <p class="text-[13px] text-ink-3">{SITE.location}</p>
+      </div>
+
+      <div class="lg:col-span-3 pad py-12 flex flex-col gap-3.5">
+        <p class="text-[12.5px] font-semibold text-ink">Navigation</p>
+        <ul class="flex flex-col gap-2.5">
+          {NAV_ITEMS.map((item) => (
+            <li>
+              <a href={item.href} class="text-[14px] text-ink-2 hover:text-ink transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3 pad py-12 flex flex-col gap-3.5">
+        <p class="text-[12.5px] font-semibold text-ink">Verticals</p>
+        <ul class="flex flex-col gap-2.5">
+          {VERTICALS.map((v) => (
+            <li>
+              <a href={`/solutions#${v.id}`} class="text-[14px] text-ink-2 hover:text-ink transition-colors">
+                {v.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2 pad py-12 flex flex-col justify-between gap-6">
+        <div class="space-y-3">
+          <p class="text-[12.5px] font-semibold text-ink">Engage</p>
+          <p class="text-[13.5px] text-ink-2 leading-relaxed">
+            Indian data centres &amp; global OEM partners.
+          </p>
+          <a href="/contact" class="link-arrow pt-1">
+            <span>Contact</span>
+            <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+        <a
+          href={`mailto:${SITE.email}`}
+          class="text-[13px] text-ink-3 hover:text-ink break-all transition-colors"
+        >
+          {SITE.email}
+        </a>
+      </div>
+    </div>
+
+    <div class="pad py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px] text-ink-3">
+      <p>&copy; {year} Serverpark · {SITE.category}</p>
+      <p>Built on global expertise. Engineered for India's scale.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,309 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, VERTICALS } from '../data/site';
+---
+
+<BaseLayout
+  title="Let's Build Together — Serverpark"
+  description="Connect with Serverpark for data centre technology sourcing, competitive procurement, or India market entry and strategic localization partnerships."
+>
+  <section class="border-b border-line">
+    <div class="rail">
+      <div class="ticks ticks-l hidden xl:block" aria-hidden="true"></div>
+      <div class="ticks ticks-r hidden xl:block" aria-hidden="true"></div>
+
+      <div class="pad py-3 border-b border-line flex items-center justify-between">
+        <span class="idx">LET'S BUILD TOGETHER</span>
+        <span class="label hidden sm:inline">[PARTNERSHIPS &amp; COMMERCIAL DESK]</span>
+      </div>
+
+      <div class="pad py-14 lg:py-18">
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.06] text-ink max-w-[18ch]">
+          Start a conversation with Serverpark.
+        </h1>
+        <p class="mt-5 text-[17px] text-ink-2 leading-relaxed max-w-[56ch]">
+          Select your track below so we can route your brief directly to our data centre sourcing team or our global manufacturer partnership desk.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="rail">
+      <div class="cells grid-cols-1 lg:grid-cols-12">
+        <!-- Form Column -->
+        <div class="lg:col-span-7 pad py-12 lg:py-16">
+          <form id="contact-form" class="space-y-6" novalidate>
+            <fieldset class="space-y-2.5">
+              <legend class="label mb-1">[01 · SELECT TRACK]</legend>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="audience" value="operator" checked class="peer sr-only" />
+                  <div class="p-4 border border-line-strong peer-checked:border-signal peer-checked:bg-signal-soft transition-colors">
+                    <p class="text-[14.5px] font-semibold text-ink">Data Centre Operator / Developer</p>
+                    <p class="mt-1 text-[12.5px] text-ink-2">
+                      Technology sourcing, procurement &amp; technical coordination
+                    </p>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="audience" value="partner" class="peer sr-only" />
+                  <div class="p-4 border border-line-strong peer-checked:border-signal peer-checked:bg-signal-soft transition-colors">
+                    <p class="text-[14.5px] font-semibold text-ink">Global Manufacturer / Partner</p>
+                    <p class="mt-1 text-[12.5px] text-ink-2">
+                      India market entry, distribution &amp; localization
+                    </p>
+                  </div>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="flex flex-col gap-1.5">
+                <label for="full-name" class="text-[13.5px] font-medium text-ink">
+                  Full Name <span class="text-signal-ink">*</span>
+                </label>
+                <input
+                  id="full-name"
+                  name="fullName"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  data-error="full-name-error"
+                  aria-invalid="false"
+                  class="field-input w-full px-3.5 py-2.5 text-[15px] text-ink bg-panel border border-line-strong focus:border-ink focus:outline-none"
+                />
+                <p id="full-name-error" class="field-error text-[12.5px] text-[#c92a2a]">
+                  Error: Please enter your full name.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="work-email" class="text-[13.5px] font-medium text-ink">
+                  Work Email <span class="text-signal-ink">*</span>
+                </label>
+                <span id="work-email-hint" class="label">Format: name@company.com</span>
+                <input
+                  id="work-email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  aria-describedby="work-email-hint"
+                  data-error="work-email-error"
+                  aria-invalid="false"
+                  class="field-input w-full px-3.5 py-2.5 text-[15px] text-ink bg-panel border border-line-strong focus:border-ink focus:outline-none"
+                />
+                <p id="work-email-error" class="field-error text-[12.5px] text-[#c92a2a]">
+                  Error: Enter a valid work email in the format name@company.com.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="flex flex-col gap-1.5">
+                <label for="company" class="text-[13.5px] font-medium text-ink">
+                  Organization <span class="text-signal-ink">*</span>
+                </label>
+                <input
+                  id="company"
+                  name="company"
+                  type="text"
+                  required
+                  autocomplete="organization"
+                  data-error="company-error"
+                  aria-invalid="false"
+                  class="field-input w-full px-3.5 py-2.5 text-[15px] text-ink bg-panel border border-line-strong focus:border-ink focus:outline-none"
+                />
+                <p id="company-error" class="field-error text-[12.5px] text-[#c92a2a]">
+                  Error: Please enter your company or organization name.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="vertical" class="text-[13.5px] font-medium text-ink">
+                  Primary Infrastructure Vertical
+                </label>
+                <select
+                  id="vertical"
+                  name="vertical"
+                  class="w-full px-3.5 py-2.5 text-[15px] text-ink bg-panel border border-line-strong focus:border-ink focus:outline-none"
+                >
+                  <option value="general">Multiple / Full Ecosystem</option>
+                  {VERTICALS.map((v) => (
+                    <option value={v.id}>{v.title}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="project-details" class="text-[13.5px] font-medium text-ink">
+                Project or Partnership Overview <span class="text-signal-ink">*</span>
+              </label>
+              <span id="details-hint" class="label">
+                Include target capacity, product category, or India timeline.
+              </span>
+              <textarea
+                id="project-details"
+                name="details"
+                rows="4"
+                required
+                minlength="12"
+                aria-describedby="details-hint"
+                data-error="details-error"
+                aria-invalid="false"
+                class="field-input w-full px-3.5 py-2.5 text-[15px] text-ink bg-panel border border-line-strong focus:border-ink focus:outline-none resize-y"
+              ></textarea>
+              <p id="details-error" class="field-error text-[12.5px] text-[#c92a2a]">
+                Error: Please share a brief overview (at least 12 characters).
+              </p>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <button type="submit" class="btn btn-primary cursor-pointer">
+                <span>Submit Inquiry</span>
+                <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
+              </button>
+              <p class="label">REVIEWED DIRECTLY BY LEADERSHIP</p>
+            </div>
+
+            <div
+              id="form-success"
+              role="status"
+              aria-live="polite"
+              class="hidden p-5 bg-signal-soft border border-signal"
+            >
+              <p class="text-[15px] font-semibold text-ink">
+                Inquiry received. Thank you for reaching out to Serverpark.
+              </p>
+              <p class="mt-1 text-[14px] text-ink-2">
+                Our team will review your brief and follow up directly. For urgent discussions, email{' '}
+                <a href={`mailto:${SITE.email}`} class="text-signal-ink underline">
+                  {SITE.email}
+                </a>.
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Direct Channels Column -->
+        <aside class="lg:col-span-5 flex flex-col divide-y divide-line">
+          <div class="pad py-12 space-y-5">
+            <p class="label text-signal-ink">[DIRECT CHANNELS]</p>
+            <div>
+              <p class="label">Partnerships &amp; Commercial Desk</p>
+              <a
+                href={`mailto:${SITE.email}`}
+                class="mt-1.5 inline-block text-[18px] font-semibold text-ink hover:text-signal-ink transition-colors"
+              >
+                {SITE.email}
+              </a>
+            </div>
+            <div class="pt-4 border-t border-line">
+              <p class="label">Key Indian Data Centre Corridors</p>
+              <p class="mt-1.5 text-[15px] font-medium text-ink">{SITE.location}</p>
+            </div>
+          </div>
+
+          <div class="pad py-12 space-y-3 flex-1 hatch">
+            <div class="bg-panel border border-line p-6 space-y-3">
+              <p class="label">[BRAND ARCHITECTURE]</p>
+              <p class="text-[18px] font-semibold text-ink">{SITE.tagline}</p>
+              <p class="text-[14.5px] text-ink-2 leading-relaxed">
+                {SITE.corePositioning} {SITE.brandPromise}
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const successBox = document.getElementById('form-success');
+
+  const params = new URLSearchParams(window.location.search);
+  const audienceParam = params.get('audience');
+  if (audienceParam === 'partner' || audienceParam === 'operator') {
+    const radio = form?.querySelector<HTMLInputElement>(
+      `input[name="audience"][value="${audienceParam}"]`
+    );
+    if (radio) radio.checked = true;
+  }
+
+  const linkError = (el: HTMLElement, shown: boolean) => {
+    const errorId = el.dataset.error;
+    if (!errorId) return;
+    const ids = (el.getAttribute('aria-describedby') || '')
+      .split(/\s+/)
+      .filter((id) => id && id !== errorId);
+    if (shown) ids.push(errorId);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+    else el.removeAttribute('aria-describedby');
+  };
+
+  const syncAria = (el: EventTarget | null) => {
+    if (
+      !(
+        el instanceof HTMLInputElement ||
+        el instanceof HTMLTextAreaElement ||
+        el instanceof HTMLSelectElement
+      )
+    ) {
+      return;
+    }
+    if (!el.dataset.error) return;
+    const invalid =
+      el.matches(':user-invalid') ||
+      (!el.validity.valid && el.dataset.submitted === 'true');
+    el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+    linkError(el, invalid);
+  };
+
+  form?.addEventListener('blur', (e) => syncAria(e.target), true);
+  form?.addEventListener('input', (e) => syncAria(e.target));
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form) return;
+
+    const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-error]');
+    let firstInvalid: HTMLElement | null = null;
+
+    fields.forEach((field) => {
+      field.dataset.submitted = 'true';
+      if (!field.validity.valid) {
+        field.setAttribute('aria-invalid', 'true');
+        linkError(field, true);
+        field.classList.add('border-[#c92a2a]');
+        const errEl = document.getElementById(field.dataset.error || '');
+        if (errEl) errEl.style.display = 'block';
+        if (!firstInvalid) firstInvalid = field;
+      } else {
+        field.setAttribute('aria-invalid', 'false');
+        linkError(field, false);
+        field.classList.remove('border-[#c92a2a]');
+        const errEl = document.getElementById(field.dataset.error || '');
+        if (errEl) errEl.style.display = '';
+      }
+    });
+
+    if (firstInvalid) {
+      (firstInvalid as HTMLElement).focus();
+      return;
+    }
+
+    successBox?.classList.remove('hidden');
+    form.reset();
+    fields.forEach((field) => {
+      delete field.dataset.submitted;
+      field.setAttribute('aria-invalid', 'false');
+      linkError(field, false);
+    });
+  });
+</script>

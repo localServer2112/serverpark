@@ -1,0 +1,179 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { PARTNER_JOURNEY } from '../data/site';
+
+const LOCALIZATION_PHASES = [
+  {
+    stage: 'STAGE 01',
+    title: 'Market Entry & Commercial Representation',
+    summary:
+      'Establish immediate presence in India without heavy upfront subsidiary overhead.',
+    points: [
+      'Direct engagement with Indian hyperscale & colocation developers',
+      'Specification design-in with local MEP & engineering consultants',
+      'Market intelligence, pricing alignment, and pipeline development',
+    ],
+  },
+  {
+    stage: 'STAGE 02',
+    title: 'Distribution & Supply Chain Integration',
+    summary:
+      'Scale repeatable commercial volume with reliable local commercial execution.',
+    points: [
+      'Structured sales, tender participation, and commercial coordination',
+      'Import, compliance, and project-synchronized delivery management',
+      'Local technical pre-sales and post-delivery customer coordination',
+    ],
+  },
+  {
+    stage: 'STAGE 03',
+    title: 'Strategic Localization & Local Assembly',
+    summary:
+      'Deepen competitiveness where economics, regulations, or customer scale justify it.',
+    points: [
+      'Phased local assembly and value addition in India',
+      'Shorter lead times and improved supply chain resilience',
+      'Long-term commercial alignment with Indian infrastructure growth',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="For Global Manufacturers & Technology Partners — Serverpark"
+  description="Your strategic gateway to India's data centre market: market entry, customer acquisition, sales, distribution, local representation and strategic localization."
+>
+  <section class="border-b border-line">
+    <div class="rail">
+      <div class="ticks ticks-l hidden xl:block" aria-hidden="true"></div>
+      <div class="ticks ticks-r hidden xl:block" aria-hidden="true"></div>
+
+      <div class="pad py-3 border-b border-line flex items-center justify-between">
+        <span class="idx">{PARTNER_JOURNEY.label}</span>
+        <span class="label hidden sm:inline">[TRACK 02 · INDIA MARKET ENTRY]</span>
+      </div>
+
+      <div class="cells grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-6 pad py-14 lg:py-20 flex flex-col justify-center">
+          <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.06] text-ink">
+            {PARTNER_JOURNEY.headline}
+          </h1>
+          <p class="mt-5 text-[17px] text-ink-2 leading-relaxed max-w-[50ch]">
+            {PARTNER_JOURNEY.summary}
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="/contact?audience=partner" class="btn btn-primary">
+              <span>Let's Build Together</span>
+              <Icon name="ph:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a href="/about" class="btn btn-ghost">
+              <span>Our Business Model</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-paper overflow-hidden">
+          <img
+            src={PARTNER_JOURNEY.image}
+            alt="Precision liquid cooling manifolds and power components on a cleanroom engineering bench"
+            width="1200"
+            height="800"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-full min-h-[280px] object-cover block"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities Grid -->
+  <section class="border-b border-line">
+    <div class="rail">
+      <div class="pad py-12 lg:py-16 border-b border-line reveal">
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1] text-ink max-w-[26ch]">
+          A strategic market-entry partner built for specialized global OEMs.
+        </h2>
+        <p class="mt-3 text-[16px] text-ink-2 leading-relaxed max-w-[58ch]">
+          India is one of the world's fastest-expanding data centre markets. We give international manufacturers a disciplined commercial foundation on the ground.
+        </p>
+      </div>
+
+      <div class="cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+        {PARTNER_JOURNEY.capabilities.map((cap, idx) => (
+          <div class="reveal pad py-9 flex flex-col justify-between">
+            <span class="label text-signal-ink">[0{idx + 1}]</span>
+            <div class="mt-8">
+              <h3 class="text-[19px] font-semibold tracking-[-0.02em] text-ink">{cap}</h3>
+              <p class="mt-2.5 text-[14.5px] text-ink-2 leading-relaxed">
+                {idx === 0 && 'Structured commercial entry tailored to Indian hyperscale, colocation, and enterprise infrastructure buyers.'}
+                {idx === 1 && 'Direct executive and engineering engagement across key Indian data centre hubs and project pipelines.'}
+                {idx === 2 && 'End-to-end commercial coordination, tender execution, and reliable distribution across India.'}
+                {idx === 3 && 'Dedicated on-ground representation that speaks both global OEM engineering and Indian project execution.'}
+                {idx === 4 && 'Pathways to local assembly and value addition when commercial scale, lead times, or policy warrant it.'}
+              </p>
+            </div>
+          </div>
+        ))}
+
+        <div class="reveal !bg-signal text-white pad py-9 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-white/85">[06 · LOCALIZATION]</span>
+            <Icon name="ph:globe-hemisphere-east" class="w-5 h-5 text-white" aria-hidden="true" />
+          </div>
+          <div class="mt-8">
+            <h3 class="text-[20px] font-semibold tracking-[-0.02em] text-white">
+              Strategic Localization
+            </h3>
+            <p class="mt-2.5 text-[14.5px] text-white/90 leading-relaxed">
+              Long-term commitment to India that strengthens supply chain resilience, compresses delivery lead times, and sharpens bid competitiveness.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phased Roadmap -->
+  <section>
+    <div class="rail">
+      <div class="pad pt-14 pb-10 reveal">
+        <span class="idx mb-4">STRATEGIC LOCALIZATION PATHWAY</span>
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1] text-ink">
+          Scale your Indian footprint in step with real demand.
+        </h2>
+      </div>
+
+      <div class="cells grid-cols-1 lg:grid-cols-3 border-t border-line">
+        {LOCALIZATION_PHASES.map((phase) => (
+          <div class="reveal pad py-10 flex flex-col">
+            <div class="border-l-2 border-signal pl-4">
+              <span class="label block mb-1">{phase.stage}</span>
+              <h3 class="text-xl font-semibold text-ink tracking-[-0.02em] leading-snug">
+                {phase.title}
+              </h3>
+            </div>
+            <p class="mt-3.5 pl-4 text-[14.5px] text-ink-2 leading-relaxed">
+              {phase.summary}
+            </p>
+            <ul class="mt-6 pt-5 border-t border-line space-y-2.5">
+              {phase.points.map((pt, i) => (
+                <li class="flex items-start gap-2.5 text-[14px] text-ink">
+                  <span class="label text-signal-ink mt-0.5">0{i + 1}</span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    headline="Ready to establish or expand your presence in India?"
+    body="Discuss commercial representation, distribution, and strategic localization pathways with Serverpark's partnership team."
+  />
+</BaseLayout>
